@@ -1,0 +1,15 @@
+branches: Филиалдар | Relationship: 1:M agents
+property_types: Мүлік түрлері | Relationship: 1:M properties
+sellers: Сатушылар | Relationship: 1:M properties
+buyers: Сатып алушылар | Relationship: 1:M deals, appointments, reviews
+agents: Риелторлар | Relationship: 1:M listings, deals, appointments, commissions
+properties: Мүлік объектілері | Relationship: 1:1 addresses; 1:M features/listings
+property_addresses: Объект мекенжайы | Relationship: properties.property_id UNIQUE FK
+property_features: Объект сипаттамалары | Relationship: M:1 properties
+listings: Сату/жалға беру хабарландырулары | Relationship: M:1 properties, agents
+viewing_appointments: Қарау кездесулері | Relationship: M:1 listings, buyers, agents
+deals: Мәмілелер | Relationship: M:1 listings, buyers, agents
+deal_participants: Мәміле қатысушылары | Relationship: M:1 deals
+payments: Төлемдер | Relationship: M:1 deals
+commissions: Агент комиссиясы | Relationship: 1:1 deals; M:1 agents
+reviews: Клиент пікірлері | Relationship: M:1 agents, buyers; optional deal FK
